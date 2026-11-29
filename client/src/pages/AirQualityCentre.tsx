@@ -148,6 +148,22 @@ export const AirQualityCentre: React.FC = () => {
           </div>
         ) : report ? (
           <>
+            {/* STALE DATA TRANSPARENCY NOTICE */}
+            {report.isStale && (
+              <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-600/60 text-amber-200 text-xs flex items-start gap-3 shadow-lg">
+                <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-bold text-amber-300 text-sm flex items-center gap-2">
+                    <span>⚠️ Stale Telemetry Notice — Cached Atmospheric Reading</span>
+                    <span className="text-[10px] font-mono uppercase bg-amber-900/60 text-amber-300 px-2 py-0.5 rounded border border-amber-700/50">Historical Cache</span>
+                  </div>
+                  <p className="mt-1 leading-relaxed text-amber-200/90">
+                    {report.sourceAttribution.provenanceNotice || `Upstream Open-Meteo connection is temporarily unreachable. Displaying cached telemetry recorded at ${report.cachedAt || report.timestamp}. This reading does not reflect current atmospheric conditions.`}
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="rounded-2xl bg-gradient-to-r from-[#11181c] via-[#142024] to-[#11181c] border border-slate-800 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 

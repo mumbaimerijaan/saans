@@ -484,7 +484,13 @@ export class DatabaseStore {
       impactRes
     ] = results;
 
-    if (Array.isArray(profilesRes.data)) this.state.profiles = profilesRes.data;
+    if (Array.isArray(profilesRes.data)) {
+      const existingMap = new Map(this.state.profiles.map(p => [p.id, p]));
+      this.state.profiles = profilesRes.data.map(p => ({
+        ...p,
+        password_hash: p.password_hash || existingMap.get(p.id)?.password_hash
+      }));
+    }
     if (Array.isArray(rolesRes.data)) this.state.user_roles = rolesRes.data;
     if (Array.isArray(householdRes.data)) this.state.household_profiles = householdRes.data;
     if (Array.isArray(volunteersRes.data)) this.state.volunteer_profiles = volunteersRes.data;

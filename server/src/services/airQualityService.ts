@@ -17,6 +17,8 @@ export interface AQIReport {
   latitude: number;
   longitude: number;
   timestamp: string;
+  isStale?: boolean;
+  cachedAt?: string;
   sourceAttribution: {
     primaryProvider: string;
     modelOrStationName: string;
@@ -385,35 +387,56 @@ export class AirQualityService {
     } catch (error: any) {
       console.warn('Live Open-Meteo telemetry call failed or timed out:', error?.message || error);
       
-      report = {
-        city,
-        neighbourhood,
-        latitude: lat,
-        longitude: lon,
-        timestamp: new Date().toISOString(),
-        sourceAttribution: {
-          primaryProvider: 'Atmospheric Data Unavailable',
-          modelOrStationName: 'Upstream Open-Meteo API unreachable',
-          isModelledForecast: true,
-          provenanceNotice: 'Live atmospheric model data is currently unreachable. SAANS strictly refrains from presenting fabricated fallback values as live air quality telemetry.',
-          license: 'CC BY-NC 4.0'
-        },
-        indianAqi: {
-          index: null,
-          category: 'Data Unavailable',
-          dominantPollutant: null,
-          isAvailable: false,
-          methodology: 'Data withheld: Live external atmospheric telemetry is currently unavailable. No synthetic readings substituted.'
-        },
-        foreignIndices: {
-          europeanAqi: null,
-          usAqi: null,
-          note: 'Live telemetry unavailable.'
-        },
-        pollutants: {},
-        hourlyForecast: [],
-        nearbyStations: []
-      };
+      // Look for any existing cached entry (even if expired)
+      const staleCached = state.air_quality_cache?.slice().reverse().find(
+        c => c.city.toLowerCase() === city.toLowerCase() &&
+             (!neighbourhood || !c.neighbourhood || c.neighbourhood.toLowerCase() === neighbourhood.toLowerCase()) &&
+             c.raw_response
+      );
+
+      if (staleCached && staleCached.raw_response) {
+        report = {
+          ...staleCached.raw_response,
+          isStale: true,
+          cachedAt: staleCached.fetched_at,
+          timestamp: staleCached.fetched_at,
+          sourceAttribution: {
+            ...staleCached.raw_response.sourceAttribution,
+            provenanceNotice: `CAUTION: Upstream Open-Meteo connection unavailable. Displaying cached telemetry recorded at ${staleCached.fetched_at}. This reading is stale and does not reflect current atmospheric conditions.`
+          }
+        };
+      } else {
+        report = {
+          city,
+          neighbourhood,
+          latitude: lat,
+          longitude: lon,
+          timestamp: new Date().toISOString(),
+          isStale: false,
+          sourceAttribution: {
+            primaryProvider: 'Atmospheric Data Unavailable',
+            modelOrStationName: 'Upstream Open-Meteo API unreachable',
+            isModelledForecast: true,
+            provenanceNotice: 'Live atmospheric model data is currently unreachable. SAANS strictly refrains from presenting fabricated fallback values as live air quality telemetry.',
+            license: 'CC BY-NC 4.0'
+          },
+          indianAqi: {
+            index: null,
+            category: 'Data Unavailable',
+            dominantPollutant: null,
+            isAvailable: false,
+            methodology: 'Data withheld: Live external atmospheric telemetry is currently unavailable. No synthetic readings substituted.'
+          },
+          foreignIndices: {
+            europeanAqi: null,
+            usAqi: null,
+            note: 'Live telemetry unavailable.'
+          },
+          pollutants: {},
+          hourlyForecast: [],
+          nearbyStations: []
+        };
+      }
     }
 
     // Cache the report only when live data was successfully retrieved

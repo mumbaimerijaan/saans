@@ -43,6 +43,8 @@ export interface AQIReport {
   latitude: number;
   longitude: number;
   timestamp: string;
+  isStale?: boolean;
+  cachedAt?: string;
   sourceAttribution: {
     primaryProvider: string;
     modelOrStationName: string;

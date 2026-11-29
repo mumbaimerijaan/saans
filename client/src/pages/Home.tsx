@@ -30,10 +30,9 @@ export const Home: React.FC = () => {
   const [impactData, setImpactData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [showIntro, setShowIntro] = useState<boolean>(() => {
-    // Show intro on first landing or if explicitly requested via ?intro=1
+    // Opt-in: Only trigger if explicitly requested via ?intro=1 or by clicking "Watch Intro Story"
     const params = new URLSearchParams(window.location.search);
-    if (params.get('intro') === '1') return true;
-    return !sessionStorage.getItem('saans_intro_seen');
+    return params.get('intro') === '1';
   });
 
   useEffect(() => {

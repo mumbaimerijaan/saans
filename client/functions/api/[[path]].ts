@@ -98,16 +98,35 @@ function getCpcbCategory(aqi: number | null): string {
   return 'Severe';
 }
 
-function corsHeaders(): Record<string, string> {
-  return {
-    'Access-Control-Allow-Origin': '*',
+const ALLOWED_ORIGIN_PATTERNS = [
+  /^http:\/\/localhost:(5173|3000|5000)$/,
+  /^http:\/\/127\.0\.0\.1:(5173|3000|5000)$/,
+  /^https:\/\/[a-z0-9-]+\.pages\.dev$/,
+  /^https:\/\/saans-dmm\.pages\.dev$/
+];
+
+function isOriginAllowed(origin: string | null): boolean {
+  if (!origin) return false;
+  return ALLOWED_ORIGIN_PATTERNS.some(p => p.test(origin));
+}
+
+function corsHeaders(req?: Request): Record<string, string> {
+  const origin = req?.headers.get('Origin') || '';
+  const headers: Record<string, string> = {
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Content-Type': 'application/json',
   };
+  if (origin && isOriginAllowed(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+    headers['Vary'] = 'Origin';
+  }
+  return headers;
 }
 
-function jsonResponse(data: any, status = 200): Response {
+const edgeAqiCache = new Map<string, { report: any; fetchedAt: string }>();
+
+function defaultJsonResponse(data: any, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: corsHeaders(),
@@ -170,10 +189,25 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
   const path = url.pathname.replace(/^\/api/, '');
   const method = request.method.toUpperCase();
 
+  const origin = request.headers.get('Origin');
+  if (origin && !isOriginAllowed(origin)) {
+    return new Response(JSON.stringify({ error: `CORS Policy: Access from origin '${origin}' is not permitted.` }), {
+      status: 403,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
   // Handle CORS Preflight
   if (method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: corsHeaders() });
+    return new Response(null, { status: 204, headers: corsHeaders(request) });
   }
+
+  const jsonResponse = (data: any, status = 200): Response => {
+    return new Response(JSON.stringify(data), {
+      status,
+      headers: corsHeaders(request),
+    });
+  };
 
   // Supabase Client helper
   const supabaseUrl = env.SUPABASE_URL || env.VITE_SUPABASE_URL || 'https://txlzkrcyhaafyogilieh.supabase.co';
@@ -277,12 +311,13 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
           };
         });
 
-        return jsonResponse({
+        const reportData = {
           city,
           neighbourhood,
           latitude: lat,
           longitude: lon,
           timestamp: current.time || new Date().toISOString(),
+          isStale: false,
           sourceAttribution: {
             primaryProvider: 'Open-Meteo Atmospheric Chemistry Regional Model',
             modelOrStationName: `ECMWF CAMS Regional Atmospheric Dispersion Model`,
@@ -315,14 +350,38 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
             { id: 'station-bandra-cpcb', name: 'Bandra Kalanagar CPCB Regulatory Location', distanceKm: 2.8, latitude: 19.0607, longitude: 72.8480, stationType: 'regulatory_monitoring_location', provenance: 'Continuous ambient air quality monitoring site', lastUpdated: new Date().toISOString(), measurements: {} },
             { id: 'station-kurla-mpcb', name: 'Kurla CST Road Monitoring Location', distanceKm: 4.1, latitude: 19.0726, longitude: 72.8845, stationType: 'regulatory_monitoring_location', provenance: 'MPCB industrial corridor ambient monitoring site', lastUpdated: new Date().toISOString(), measurements: {} }
           ]
+        };
+
+        edgeAqiCache.set(`${city.toLowerCase()}_${neighbourhood.toLowerCase()}`, {
+          report: reportData,
+          fetchedAt: new Date().toISOString()
         });
+
+        return jsonResponse(reportData);
       } catch (err: any) {
+        const cacheKey = `${city.toLowerCase()}_${neighbourhood.toLowerCase()}`;
+        const staleCached = edgeAqiCache.get(cacheKey) || Array.from(edgeAqiCache.values())[0];
+
+        if (staleCached && staleCached.report) {
+          return jsonResponse({
+            ...staleCached.report,
+            isStale: true,
+            cachedAt: staleCached.fetchedAt,
+            timestamp: staleCached.fetchedAt,
+            sourceAttribution: {
+              ...staleCached.report.sourceAttribution,
+              provenanceNotice: `CAUTION: Upstream Open-Meteo connection unavailable. Displaying cached telemetry recorded at ${staleCached.fetchedAt}. This reading is stale and does not reflect current atmospheric conditions.`
+            }
+          });
+        }
+
         return jsonResponse({
           city,
           neighbourhood,
           latitude: lat,
           longitude: lon,
           timestamp: new Date().toISOString(),
+          isStale: false,
           sourceAttribution: {
             primaryProvider: 'Atmospheric Data Unavailable',
             modelOrStationName: 'Upstream Open-Meteo API unreachable',

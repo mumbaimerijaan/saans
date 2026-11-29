@@ -1,8 +1,13 @@
+process.env.NODE_ENV = 'test';
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  process.env.JWT_SECRET = 'saans_test_secret_key_minimum_32_chars_long!';
+}
+
 import assert from 'node:assert';
-import { db } from '../src/db/index.js';
-import { airQualityService } from '../src/services/airQualityService.js';
-import { volunteerMatchingService } from '../src/services/volunteerMatchingService.js';
-import { aiService } from '../src/services/aiService.js';
+const { db } = await import('../src/db/index.js');
+const { airQualityService } = await import('../src/services/airQualityService.js');
+const { volunteerMatchingService } = await import('../src/services/volunteerMatchingService.js');
+const { aiService } = await import('../src/services/aiService.js');
 
 async function runTests() {
   console.log('🧪 Starting SAANS Automated End-to-End Verification Suite...\n');

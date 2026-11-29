@@ -1,14 +1,77 @@
+process.env.NODE_ENV = 'test';
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  process.env.JWT_SECRET = 'saans_test_secret_key_minimum_32_chars_long!';
+}
+
 import assert from 'node:assert';
-import { app } from '../src/app.js';
-import { db } from '../src/db/index.js';
+const { app } = await import('../src/app.js');
+const { db } = await import('../src/db/index.js');
 
 async function testAllAcceptanceCriteria() {
   console.log('🧪 Verifying All 18 Acceptance Criteria via Live HTTP Workflows...\n');
 
+  // Intercept external network requests (OpenRouter & Open-Meteo) for deterministic, fast test execution
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input: any, init?: any) => {
+    const url = typeof input === 'string' ? input : input?.url || '';
+
+    // Mock Open-Meteo Air Quality Telemetry
+    if (url.includes('air-quality-api.open-meteo.com')) {
+      const mockOpenMeteo = {
+        current: {
+          time: new Date().toISOString(),
+          european_aqi: 65,
+          us_aqi: 142,
+          pm10: 88.5,
+          pm2_5: 48.9,
+          carbon_monoxide: 650,
+          nitrogen_dioxide: 42.1,
+          sulphur_dioxide: 14.8,
+          ozone: 32.4
+        },
+        hourly: {
+          time: Array.from({ length: 24 }, (_, i) => new Date(Date.now() + i * 3600000).toISOString()),
+          pm10: Array(24).fill(85),
+          pm2_5: Array(24).fill(48),
+          nitrogen_dioxide: Array(24).fill(40),
+          european_aqi: Array(24).fill(60),
+          us_aqi: Array(24).fill(140)
+        }
+      };
+      return new Response(JSON.stringify(mockOpenMeteo), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // Mock OpenRouter AI Completions
+    if (url.includes('openrouter.ai')) {
+      const mockCompletion = {
+        id: 'mock-openrouter-test',
+        choices: [{
+          message: {
+            role: 'assistant',
+            content: 'SAANS Community Guidance: Wear an N95 mask during winter smog peaks. For Corsi-Rosenthal DIY purifiers, build a 4-filter cube with a 20-inch box fan blowing upwards. Seal joints airtight with duct tape. Safety note: Keep electrical connections dry and inspect for fraying.'
+          }
+        }]
+      };
+      return new Response(JSON.stringify(mockCompletion), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    return originalFetch(input, init);
+  };
+
   // Hydrate authoritative state from Supabase before tests begin
   if (db.supabase) {
     console.log('🔄 Pre-test authoritative hydration from Supabase PostgreSQL...');
-    await db.hydrateFromSupabase();
+    try {
+      await db.hydrateFromSupabase();
+    } catch (e: any) {
+      console.warn('Supabase hydration warning in test:', e?.message || e);
+    }
   }
 
   // 1. Bind Express Application to an ephemeral port for true live HTTP testing
@@ -409,7 +472,8 @@ async function testAllAcceptanceCriteria() {
     console.log('🎉 ALL 18 ACCEPTANCE CRITERIA ARE 100% VERIFIED OVER HTTP!');
     console.log('===========================================================');
   } finally {
-    // Graceful teardown of the ephemeral test server
+    // Restore global fetch and close ephemeral test server
+    globalThis.fetch = originalFetch;
     server.close();
   }
 }
