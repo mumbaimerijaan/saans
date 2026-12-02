@@ -417,7 +417,7 @@ export class AirQualityService {
             primaryProvider: 'Atmospheric Data Unavailable',
             modelOrStationName: 'Upstream Open-Meteo API unreachable',
             isModelledForecast: true,
-            provenanceNotice: 'Live atmospheric model data is currently unreachable. SAANS strictly refrains from presenting fabricated fallback values as live air quality telemetry.',
+            provenanceNotice: 'Live atmospheric model data is currently unreachable. AURA strictly refrains from presenting fabricated fallback values as live air quality telemetry.',
             license: 'CC BY-NC 4.0'
           },
           indianAqi: {

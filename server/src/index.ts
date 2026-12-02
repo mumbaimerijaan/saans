@@ -14,7 +14,7 @@ async function startServer() {
 
   app.listen(config.port, () => {
     console.log(`=========================================`);
-    console.log(`🌬️  SAANS Backend Server Active`);
+    console.log(`🌬️  AURA Backend Server Active`);
     console.log(`📍 Port: http://localhost:${config.port}`);
     console.log(`🌱 Environment: ${config.nodeEnv}`);
     console.log(`=========================================`);

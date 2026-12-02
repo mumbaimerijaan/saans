@@ -105,17 +105,17 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         });
 
         const popupContent = `
-          <div style="padding: 4px; font-family: Inter, sans-serif;">
+          <div style="padding: 4px; font-family: 'Plus Jakarta Sans', sans-serif;">
             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
-              <span style="background: #0d9488; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">VERIFIED FACILITY</span>
-              <span style="font-size: 11px; color: #94a3b8;">${f.facility_type.replace('_', ' ')}</span>
+              <span style="background: #0891b2; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">VERIFIED FACILITY</span>
+              <span style="font-size: 11px; opacity: 0.75;">${f.facility_type.replace('_', ' ')}</span>
             </div>
-            <h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: bold; color: #f8fafc;">${f.name}</h4>
-            <p style="margin: 0 0 6px 0; font-size: 12px; color: #cbd5e1;">${f.address}</p>
-            <div style="font-size: 11px; color: #34d399; margin-bottom: 6px;">💨 ${f.filtration_equipment_details}</div>
-            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 6px; font-size: 11px;">
-              <span style="color: #94a3b8;">Cap: ${f.capacity} people</span>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=${f.latitude},${f.longitude}" target="_blank" rel="noopener noreferrer" style="color: #14b8a6; text-decoration: none; font-weight: bold;">Directions ↗</a>
+            <h4 style="margin: 0 0 4px 0; font-size: 14px; font-weight: bold;">${f.name}</h4>
+            <p style="margin: 0 0 6px 0; font-size: 12px; opacity: 0.85;">${f.address}</p>
+            <div style="font-size: 11px; color: #059669; font-weight: 600; margin-bottom: 6px;">💨 ${f.filtration_equipment_details}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(148,163,184,0.3); padding-top: 6px; font-size: 11px;">
+              <span style="opacity: 0.75;">Cap: ${f.capacity} people</span>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${f.latitude},${f.longitude}" target="_blank" rel="noopener noreferrer" style="color: #0891b2; text-decoration: none; font-weight: bold;">Directions ↗</a>
             </div>
           </div>
         `;
@@ -133,15 +133,15 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         });
 
         const popupContent = `
-          <div style="padding: 4px; font-family: Inter, sans-serif;">
+          <div style="padding: 4px; font-family: 'Plus Jakarta Sans', sans-serif;">
             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
               <span style="background: #10b981; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">${e.type.toUpperCase()}</span>
-              <span style="font-size: 11px; color: #94a3b8;">${e.category.replace('_', ' ')}</span>
+              <span style="font-size: 11px; opacity: 0.75;">${e.category.replace('_', ' ')}</span>
             </div>
-            <h4 style="margin: 0 0 4px 0; font-size: 13px; font-weight: bold; color: #f8fafc;">${e.name}</h4>
-            <p style="margin: 0 0 4px 0; font-size: 11px; color: #cbd5e1;">${e.location_neighbourhood}</p>
-            ${e.cadr_rating ? `<div style="font-size: 11px; color: #34d399; margin-bottom: 4px;">CADR: ${e.cadr_rating} m³/h</div>` : ''}
-            <div style="color: #94a3b8; font-size: 10px;">Status: <strong style="color: #34d399;">${e.status}</strong></div>
+            <h4 style="margin: 0 0 4px 0; font-size: 13px; font-weight: bold;">${e.name}</h4>
+            <p style="margin: 0 0 4px 0; font-size: 11px; opacity: 0.85;">${e.location_neighbourhood}</p>
+            ${e.cadr_rating ? `<div style="font-size: 11px; color: #059669; font-weight: 600; margin-bottom: 4px;">CADR: ${e.cadr_rating} m³/h</div>` : ''}
+            <div style="font-size: 10px; opacity: 0.8;">Status: <strong style="color: #059669;">${e.status}</strong></div>
           </div>
         `;
         marker.bindPopup(popupContent);
@@ -157,14 +157,14 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         });
 
         const popupContent = `
-          <div style="padding: 4px; font-family: Inter, sans-serif;">
+          <div style="padding: 4px; font-family: 'Plus Jakarta Sans', sans-serif;">
             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
               <span style="background: #f59e0b; color: black; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">INCIDENT REPORT</span>
-              <span style="font-size: 11px; color: #94a3b8;">${r.category.replace('_', ' ')}</span>
+              <span style="font-size: 11px; opacity: 0.75;">${r.category.replace('_', ' ')}</span>
             </div>
-            <p style="margin: 0 0 6px 0; font-size: 12px; color: #f8fafc;">${r.description}</p>
-            <div style="font-size: 11px; color: #94a3b8;">📍 ${r.neighbourhood}</div>
-            ${r.resolutionNotes ? `<div style="font-size: 11px; color: #38bdf8; margin-top: 4px;">Action: ${r.resolutionNotes}</div>` : ''}
+            <p style="margin: 0 0 6px 0; font-size: 12px;">${r.description}</p>
+            <div style="font-size: 11px; opacity: 0.75;">📍 ${r.neighbourhood}</div>
+            ${r.resolutionNotes ? `<div style="font-size: 11px; color: #0284c7; margin-top: 4px;">Action: ${r.resolutionNotes}</div>` : ''}
           </div>
         `;
         marker.bindPopup(popupContent);
@@ -180,15 +180,15 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         });
 
         const popupContent = `
-          <div style="padding: 4px; font-family: Inter, sans-serif;">
+          <div style="padding: 4px; font-family: 'Plus Jakarta Sans', sans-serif;">
             <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
-              <span style="background: #6366f1; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">SPATIAL MODEL GRID</span>
+              <span style="background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold;">SPATIAL MODEL GRID</span>
             </div>
-            <h4 style="margin: 0 0 4px 0; font-size: 13px; font-weight: bold; color: #f8fafc;">${s.name}</h4>
-            <p style="margin: 0 0 6px 0; font-size: 10px; color: #94a3b8;">High-resolution micro-climate spatial dispersion estimate. Not raw direct sensor telemetry.</p>
+            <h4 style="margin: 0 0 4px 0; font-size: 13px; font-weight: bold;">${s.name}</h4>
+            <p style="margin: 0 0 6px 0; font-size: 10px; opacity: 0.8;">High-resolution micro-climate spatial dispersion estimate. Not raw direct sensor telemetry.</p>
             <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
-              <span style="background: #1e293b; border: 1px solid #475569; color: #38bdf8; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px;">Micro-Climate Anchor</span>
-              <span style="font-size: 11px; color: #cbd5e1;">Dominant: ${s.dominant}</span>
+              <span style="background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.3); color: #6d28d9; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px;">Micro-Climate Anchor</span>
+              <span style="font-size: 11px; opacity: 0.85;">Dominant: ${s.dominant}</span>
             </div>
           </div>
         `;
@@ -199,54 +199,54 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   }, [facilities, equipment, reports, activeLayers]);
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-xl" style={{ height }}>
+    <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg" style={{ height }}>
       {/* Map Element */}
       <div ref={mapContainerRef} className="w-full h-full" />
 
       {/* Layer Control Bar */}
-      <div className="absolute top-3 right-3 z-[1000] bg-[#11181c]/90 backdrop-blur-md border border-slate-800 rounded-xl p-2.5 shadow-xl text-xs space-y-1.5 max-w-xs">
-        <div className="flex items-center gap-1.5 font-bold text-slate-200 border-b border-slate-800 pb-1.5 mb-1.5">
-          <Layers className="w-3.5 h-3.5 text-teal-400" />
+      <div className="absolute top-3 right-3 z-[1000] bg-white/90 dark:bg-[#11181c]/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 shadow-xl text-xs space-y-1.5 max-w-xs">
+        <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-200 border-b border-slate-200 dark:border-slate-800 pb-1.5 mb-1.5">
+          <Layers className="w-3.5 h-3.5 text-cyan-600 dark:text-teal-400" />
           Map Layers
         </div>
-        <label className="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+        <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
           <input
             type="checkbox"
             checked={activeLayers.facilities}
             onChange={e => setActiveLayers(prev => ({ ...prev, facilities: e.target.checked }))}
-            className="rounded border-slate-700 text-teal-500 focus:ring-0"
+            className="rounded border-slate-300 dark:border-slate-700 accent-cyan-600"
           />
-          <span className="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-600"></span>
           Clean Air Sanctuaries ({facilities.length})
         </label>
-        <label className="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+        <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
           <input
             type="checkbox"
             checked={activeLayers.equipment}
             onChange={e => setActiveLayers(prev => ({ ...prev, equipment: e.target.checked }))}
-            className="rounded border-slate-700 text-emerald-500 focus:ring-0"
+            className="rounded border-slate-300 dark:border-slate-700 accent-emerald-600"
           />
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
           Shared Equipment ({equipment.length})
         </label>
-        <label className="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+        <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
           <input
             type="checkbox"
             checked={activeLayers.reports}
             onChange={e => setActiveLayers(prev => ({ ...prev, reports: e.target.checked }))}
-            className="rounded border-slate-700 text-amber-500 focus:ring-0"
+            className="rounded border-slate-300 dark:border-slate-700 accent-amber-500"
           />
           <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
           Pollution Incidents ({reports.length})
         </label>
-        <label className="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+        <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
           <input
             type="checkbox"
             checked={activeLayers.stations}
             onChange={e => setActiveLayers(prev => ({ ...prev, stations: e.target.checked }))}
-            className="rounded border-slate-700 text-purple-500 focus:ring-0"
+            className="rounded border-slate-300 dark:border-slate-700 accent-violet-600"
           />
-          <span className="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
           Micro-Climate Spatial Grids (4)
         </label>
       </div>
@@ -258,10 +258,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
             mapInstanceRef.current.flyTo(center, zoom, { duration: 1.2 });
           }
         }}
-        className="absolute bottom-4 left-4 z-[1000] bg-[#162024]/90 backdrop-blur-md border border-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-lg transition-all"
+        className="btn-streak absolute bottom-4 left-4 z-[1000] bg-white/95 dark:bg-[#162024]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-lg transition-all"
         title="Reset map view to Mumbai"
       >
-        <Navigation className="w-3.5 h-3.5 text-teal-400" />
+        <Navigation className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
         Reset to Mumbai
       </button>
     </div>

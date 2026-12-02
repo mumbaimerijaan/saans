@@ -121,7 +121,7 @@ export const LandingVideoIntro: React.FC<LandingVideoIntroProps> = ({ isOpen, on
     if (videoRef.current) {
       videoRef.current.pause();
     }
-    sessionStorage.setItem('saans_intro_seen', 'true');
+    sessionStorage.setItem('aura_intro_seen', 'true');
     onClose();
   };
 
@@ -131,31 +131,31 @@ export const LandingVideoIntro: React.FC<LandingVideoIntroProps> = ({ isOpen, on
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="SAANS Winter Smog Intro Experience"
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#06090b]/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 transition-all animate-in fade-in duration-300"
+      aria-label="AURA Urban Air Resilience Intro Experience"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 dark:bg-[#06090b]/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 transition-all animate-in fade-in duration-300"
     >
-      {/* Background ambient smog aura */}
+      {/* Background ambient aura */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-teal-500/10 blur-[120px] animate-pulse" />
-        <div className="absolute -bottom-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-emerald-500/10 blur-[120px] animate-pulse" />
+        <div className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-cyan-400/20 blur-[120px] animate-pulse" />
+        <div className="absolute -bottom-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-emerald-400/20 blur-[120px] animate-pulse" />
       </div>
 
-      <div className={`relative z-10 w-full ${status === 'playing' ? 'max-w-5xl lg:max-w-6xl' : 'max-w-4xl'} bg-[#0f171c]/90 border border-slate-800 rounded-3xl p-4 sm:p-7 shadow-2xl shadow-black/80 flex flex-col items-center transition-all duration-300`}>
+      <div className={`relative z-10 w-full ${status === 'playing' ? 'max-w-5xl lg:max-w-6xl' : 'max-w-4xl'} bg-white/95 dark:bg-[#0f1722]/95 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-7 shadow-2xl flex flex-col items-center transition-all duration-300`}>
         
         {/* Top bar with quick exit */}
-        <div className="w-full flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+        <div className="w-full flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800/80 mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-white">
               <Wind className="w-4 h-4 stroke-[2.5]" />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-300">
-              SAANS &bull; Winter Smog Story
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+              AURA &bull; Winter Smog Story
             </span>
           </div>
 
           <button
             onClick={handleDismiss}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-400"
+            className="btn-streak p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             aria-label="Close intro experience"
           >
             <X className="w-5 h-5" />
@@ -167,28 +167,28 @@ export const LandingVideoIntro: React.FC<LandingVideoIntroProps> = ({ isOpen, on
           <div className="w-full flex flex-col items-center text-center space-y-6 py-6 sm:py-10 animate-in zoom-in-95 duration-200">
             {/* Glowing Brand Icon */}
             <div className="relative">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-400 to-green-500 p-0.5 shadow-2xl shadow-teal-500/30 flex items-center justify-center">
-                <div className="w-full h-full bg-[#0b1013] rounded-[14px] flex items-center justify-center">
-                  <Wind className="w-10 h-10 text-teal-400 stroke-[2.5]" />
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-500 via-emerald-400 to-violet-500 p-0.5 shadow-xl shadow-cyan-500/25 flex items-center justify-center">
+                <div className="w-full h-full bg-white dark:bg-[#0b1013] rounded-[14px] flex items-center justify-center">
+                  <Wind className="w-10 h-10 text-cyan-600 dark:text-cyan-400 stroke-[2.5]" />
                 </div>
               </div>
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-teal-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
               </span>
             </div>
 
             <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[11px] font-semibold">
-                <Sparkles className="w-3 h-3 text-teal-400" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30 text-cyan-800 dark:text-cyan-300 text-[11px] font-semibold">
+                <Sparkles className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
                 <span>Zero-Visibility Winter Smog Episode</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-white font-display tracking-tight leading-tight">
-                Because Every <span className="bg-gradient-to-r from-teal-400 via-emerald-400 to-green-400 bg-clip-text text-transparent">Breath Matters</span>
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white font-display tracking-tight leading-tight">
+                Atmospheric Urban <span className="aura-gradient-text">Resilience &amp; Action</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 When toxic winter smog blinds our roads and invades our homes, ordinary moments turn into emergencies. 
-                Experience the opening narrative before stepping into the community clean-air network.
+                Experience the opening narrative before stepping into the AURA clean-air network.
               </p>
             </div>
 
@@ -196,20 +196,20 @@ export const LandingVideoIntro: React.FC<LandingVideoIntroProps> = ({ isOpen, on
             <div className="pt-2 flex flex-col items-center gap-3">
               <button
                 onClick={handlePlay}
-                className="group relative px-8 py-4 rounded-2xl bg-gradient-to-r from-teal-500 via-emerald-500 to-teal-400 text-slate-950 font-black text-base sm:text-lg flex items-center gap-3 shadow-[0_0_35px_rgba(20,184,166,0.35)] hover:shadow-[0_0_55px_rgba(20,184,166,0.55)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-4 focus:ring-teal-400"
+                className="btn-streak group relative px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-600 via-teal-500 to-emerald-500 text-white font-black text-base sm:text-lg flex items-center gap-3 shadow-xl shadow-cyan-500/30 cursor-pointer"
                 aria-label="Click to begin intro video experience"
               >
-                <span className="w-10 h-10 rounded-full bg-slate-950/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Play className="w-5 h-5 fill-slate-950 text-slate-950 ml-0.5" />
+                <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Play className="w-5 h-5 fill-white text-white ml-0.5" />
                 </span>
                 <span>Click to Begin</span>
               </button>
 
               <button
                 onClick={handleDismiss}
-                className="text-xs text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-1.5 pt-2 focus:outline-none focus:underline"
+                className="text-xs text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5 pt-2 focus:outline-none focus:underline"
               >
-                <span>Skip straight to SAANS platform</span>
+                <span>Skip straight to AURA platform</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -287,38 +287,38 @@ export const LandingVideoIntro: React.FC<LandingVideoIntroProps> = ({ isOpen, on
           </div>
         )}
 
-        {/* 3. POST-VIDEO / ENDED STATE: THEME + SAANS LOGO + CONTINUE BUTTON */}
+        {/* 3. POST-VIDEO / ENDED STATE: THEME + AURA LOGO + CONTINUE BUTTON */}
         {status === 'ended' && (
           <div className="w-full flex flex-col items-center text-center space-y-6 py-4 sm:py-6 animate-in zoom-in-95 duration-300">
             
-            {/* SAANS Logo with Breathing Aura */}
+            {/* AURA Logo */}
             <div className="flex flex-col items-center space-y-2">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-teal-500 to-emerald-400 p-0.5 shadow-2xl shadow-teal-500/40 flex items-center justify-center">
-                <div className="w-full h-full bg-[#0b1013] rounded-[14px] flex items-center justify-center">
-                  <Wind className="w-8 h-8 text-teal-400 stroke-[2.5]" />
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 via-emerald-400 to-violet-500 p-0.5 shadow-xl shadow-cyan-500/30 flex items-center justify-center">
+                <div className="w-full h-full bg-white dark:bg-[#0b1013] rounded-[14px] flex items-center justify-center">
+                  <Wind className="w-8 h-8 text-cyan-600 dark:text-cyan-400 stroke-[2.5]" />
                 </div>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-white font-display tracking-tight">
-                SAANS <span className="text-teal-400">&bull;</span> सांस
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-display tracking-tight">
+                AURA <span className="text-cyan-500">&bull;</span> Clean Air Grid
               </h3>
-              <p className="text-xs uppercase tracking-widest text-teal-300 font-bold">
-                Because Every Breath Matters
+              <p className="text-xs uppercase tracking-widest text-cyan-700 dark:text-cyan-300 font-bold">
+                Atmospheric Urban Resilience &amp; Action
               </p>
             </div>
 
             {/* Theme Explanation Statement */}
-            <div className="max-w-2xl bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-left text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed shadow-inner">
-              <div className="flex items-center gap-2 text-teal-400 font-bold text-sm">
+            <div className="max-w-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-left text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-3 leading-relaxed shadow-inner">
+              <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-bold text-sm">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Our Theme & Mission</span>
+                <span>Our Theme &amp; Mission</span>
               </div>
               <p>
                 Severe winter smog doesn’t just cause catastrophic low-visibility highway collisions — it silently penetrates 
                 millions of homes, choking newborn infants, elderly citizens, and daily wage workers who lack air purification.
               </p>
               <p>
-                <strong className="text-white">SAANS</strong> transforms passive despair into proactive community resilience. 
-                We connect vulnerable citizens with community-shared purifiers, open-source DIY Corsi-Rosenthal filtration labs, 
+                <strong className="text-slate-900 dark:text-white">AURA</strong> transforms passive despair into proactive community resilience. 
+                We connect vulnerable citizens with community-shared purifiers, interactive 3D DIY filtration engineering, 
                 verified public clean-air sanctuaries, and localized volunteer aid.
               </p>
             </div>
@@ -327,16 +327,16 @@ export const LandingVideoIntro: React.FC<LandingVideoIntroProps> = ({ isOpen, on
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
               <button
                 onClick={handleDismiss}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-teal-500 via-emerald-500 to-green-400 text-slate-950 font-black text-sm sm:text-base shadow-xl shadow-teal-500/25 hover:shadow-teal-500/40 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2.5 cursor-pointer focus:outline-none focus:ring-4 focus:ring-teal-400"
-                aria-label="Continue to SAANS interface"
+                className="btn-streak w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 via-teal-500 to-emerald-500 text-white font-black text-sm sm:text-base shadow-xl shadow-cyan-500/25 flex items-center justify-center gap-2.5 cursor-pointer"
+                aria-label="Continue to AURA interface"
               >
-                <span>Continue to SAANS Interface</span>
+                <span>Continue to AURA Interface</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </button>
 
               <button
                 onClick={handleReplay}
-                className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="btn-streak w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center justify-center gap-2"
                 aria-label="Replay intro video"
               >
                 <RotateCcw className="w-3.5 h-3.5" />

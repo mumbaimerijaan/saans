@@ -19,7 +19,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [household, setHousehold] = useState<HouseholdProfile | null>(null);
-  const [token, setToken] = useState<string | null>(localStorage.getItem('saans_token'));
+  const [token, setToken] = useState<string | null>(
+    localStorage.getItem('aura_token') || localStorage.getItem('saans_token')
+  );
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const refreshProfile = async () => {
@@ -49,7 +51,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     try {
       const res = await api.login({ email, password });
-      localStorage.setItem('saans_token', res.token);
+      localStorage.setItem('aura_token', res.token);
       setToken(res.token);
       setUser(res.user);
       await refreshProfile();
@@ -62,7 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     try {
       const res = await api.register(data);
-      localStorage.setItem('saans_token', res.token);
+      localStorage.setItem('aura_token', res.token);
       setToken(res.token);
       setUser(res.user);
       await refreshProfile();
@@ -72,6 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = () => {
+    localStorage.removeItem('aura_token');
     localStorage.removeItem('saans_token');
     setToken(null);
     setUser(null);
@@ -90,7 +93,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const targetEmail = roleEmails[role];
     try {
       const res = await api.login({ email: targetEmail, password: 'password123' });
-      localStorage.setItem('saans_token', res.token);
+      localStorage.setItem('aura_token', res.token);
       setToken(res.token);
       setUser(res.user);
       const profileData = await api.getMe();

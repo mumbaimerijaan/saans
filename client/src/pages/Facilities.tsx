@@ -7,16 +7,10 @@ import {
   Building2,
   PlusCircle,
   Search,
-  Filter,
-  CheckCircle2,
   Clock,
-  MapPin,
-  Phone,
-  Mail,
   ShieldCheck,
   Send,
-  Navigation,
-  ExternalLink
+  Navigation
 } from 'lucide-react';
 
 const FACILITY_TYPES = [
@@ -30,13 +24,12 @@ const FACILITY_TYPES = [
 ];
 
 export const Facilities: React.FC = () => {
-  const { user } = useAuth();
+  useAuth();
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedType, setSelectedType] = useState('');
 
-  // Submit Facility Recommendation Modal
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [name, setName] = useState('');
   const [facilityType, setFacilityType] = useState<'library' | 'community_hall' | 'school' | 'clinic' | 'housing_society' | 'ngo_centre'>('library');
@@ -45,7 +38,6 @@ export const Facilities: React.FC = () => {
   const [filtrationDetails, setFiltrationDetails] = useState('');
   const [capacity, setCapacity] = useState(40);
   const [operatingHours, setOperatingHours] = useState('09:00 AM - 07:00 PM');
-  const [contactPhone, setContactPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const loadFacilities = async () => {
@@ -86,7 +78,6 @@ export const Facilities: React.FC = () => {
     if (!name.trim() || !filtrationDetails.trim()) return;
     setSubmitting(true);
     try {
-      // Default approximate coordinates for Mumbai neighbourhoods
       const coordsMap: Record<string, [number, number]> = {
         'Bandra West': [19.0558, 72.8300],
         'Kurla West': [19.0657, 72.8794],
@@ -108,11 +99,10 @@ export const Facilities: React.FC = () => {
         filtrationEquipmentDetails: filtrationDetails,
         capacity,
         operatingHours,
-        contactPhone,
         accessibilityFeatures: ['wheelchair_accessible', 'drinking_water', 'restrooms']
       });
 
-      alert('Facility recommendation submitted! Once verified by our field team, it will be highlighted on the live sanctuary map.');
+      alert('Facility recommendation submitted! Once verified, it will appear on the live sanctuary map.');
       setShowSubmitModal(false);
       setName('');
       setAddress('');
@@ -126,27 +116,27 @@ export const Facilities: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080c0e] py-8 text-slate-100">
+    <div className="min-h-screen py-8 text-slate-900 dark:text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-400 uppercase tracking-widest mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-widest mb-1">
               <Building2 className="w-3.5 h-3.5" />
               Public Respite Directory
             </div>
-            <h1 className="text-3xl font-extrabold text-white font-display">
+            <h1 className="text-3xl font-black text-slate-900 dark:text-white font-display">
               Clean-Air Sanctuaries in Mumbai
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
-              Audited public spaces equipped with certified HEPA or high-capacity DIY air filtration for community respite during smog peaks.
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              Audited public spaces equipped with HEPA or high-CADR filtration for respite during smog spikes.
             </p>
           </div>
 
           <button
             onClick={() => setShowSubmitModal(true)}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 text-slate-950 font-bold text-xs hover:opacity-95 transition-all shadow-md flex items-center gap-2 self-start md:self-auto"
+            className="btn-streak px-5 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-emerald-500 text-white font-bold text-xs shadow-md flex items-center gap-2 self-start md:self-auto"
           >
             <PlusCircle className="w-4 h-4 stroke-[2.5]" />
             <span>Recommend a Clean Air Facility</span>
@@ -156,8 +146,8 @@ export const Facilities: React.FC = () => {
         {/* MAP COMPONENT */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-300 uppercase tracking-wider">Sanctuaries Geolocation Overview</span>
-            <span className="text-teal-400 font-medium">Click any pin for directions & specs</span>
+            <span className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Sanctuaries Geolocation Overview</span>
+            <span className="text-cyan-700 dark:text-cyan-400 font-semibold">Click any pin for directions &amp; specs</span>
           </div>
           <InteractiveMap
             facilities={filteredFacilities}
@@ -168,7 +158,7 @@ export const Facilities: React.FC = () => {
         </div>
 
         {/* Filters */}
-        <div className="p-4 rounded-2xl bg-[#11181c] border border-slate-800 flex flex-wrap items-center gap-3 text-xs">
+        <div className="aura-card p-4 rounded-2xl flex flex-wrap items-center gap-3 text-xs">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
             <input
@@ -177,7 +167,7 @@ export const Facilities: React.FC = () => {
               aria-label="Filter clean air sanctuaries by neighbourhood"
               onChange={e => setSearch(e.target.value)}
               placeholder="Filter by neighbourhood (e.g. Bandra, Dadar, Chembur)..."
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400"
             />
           </div>
 
@@ -185,7 +175,7 @@ export const Facilities: React.FC = () => {
             value={selectedType}
             aria-label="Filter clean air sanctuaries by facility type"
             onChange={e => setSelectedType(e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
           >
             {FACILITY_TYPES.map(t => (
               <option key={t.id} value={t.id}>{t.label}</option>
@@ -198,7 +188,7 @@ export const Facilities: React.FC = () => {
                 setSearch('');
                 setSelectedType('');
               }}
-              className="text-xs text-slate-400 hover:text-white px-2 py-1"
+              className="text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white px-2 py-1 font-semibold"
             >
               Clear
             </button>
@@ -207,71 +197,71 @@ export const Facilities: React.FC = () => {
 
         {/* Facilities Grid */}
         {loading ? (
-          <div className="p-12 text-center text-slate-500 bg-[#11181c] rounded-2xl border border-slate-800">
-            <Clock className="w-6 h-6 mx-auto animate-spin text-teal-400 mb-2" />
+          <div className="aura-card p-12 text-center text-slate-500 rounded-3xl">
+            <Clock className="w-6 h-6 mx-auto animate-spin text-cyan-600 mb-2" />
             <p className="text-xs">Loading clean air spaces...</p>
           </div>
         ) : filteredFacilities.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 bg-[#11181c] rounded-2xl border border-slate-800">
-            <Building2 className="w-10 h-10 mx-auto text-slate-600 mb-3" />
-            <p className="text-sm font-semibold text-slate-300">No facilities found matching your criteria.</p>
+          <div className="aura-card p-12 text-center text-slate-500 rounded-3xl">
+            <Building2 className="w-10 h-10 mx-auto text-slate-400 mb-3" />
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">No facilities found matching your criteria.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredFacilities.map(facility => (
               <div
                 key={facility.id}
-                className="p-6 rounded-2xl bg-[#11181c] border border-slate-800 hover:border-slate-700 transition-all shadow-xl flex flex-col justify-between"
+                className="aura-card aura-card-interactive p-6 rounded-3xl flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-teal-500/15 text-teal-300 border border-teal-500/30">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-50 dark:bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30">
                       {facility.facility_type.replace('_', ' ')}
                     </span>
                     <div className="flex items-center gap-1.5">
                       {facility.is_demo && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                          Demo Benchmark Sanctuary
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                          Demo Benchmark
                         </span>
                       )}
-                      <span className="flex items-center gap-1 text-xs text-emerald-400 font-semibold">
+                      <span className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 font-bold">
                         <ShieldCheck className="w-4 h-4" />
-                        {facility.is_demo ? 'Pilot Clean Air Zone' : 'Verified Community Sanctuary'}
+                        {facility.is_demo ? 'Pilot Zone' : 'Verified Sanctuary'}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white mb-1 font-display">{facility.name}</h3>
-                  <p className="text-xs text-slate-300 mb-4">{facility.address}</p>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 font-display">{facility.name}</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 mb-4">{facility.address}</p>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2 mb-4 text-xs">
-                    <div className="text-teal-400 font-medium">
-                      💨 Filtration: <strong className="text-slate-200">{facility.filtration_equipment_details}</strong>
+                  <div className="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-slate-900 border border-emerald-200/80 dark:border-slate-800 space-y-1.5 mb-4 text-xs">
+                    <div className="text-emerald-800 dark:text-emerald-400 font-semibold">
+                      💨 Filtration: <strong className="text-slate-900 dark:text-slate-200">{facility.filtration_equipment_details}</strong>
                     </div>
-                    <div className="text-slate-400">
-                      Capacity: <strong className="text-white">{facility.capacity} citizens</strong> simultaneously
+                    <div className="text-slate-600 dark:text-slate-400">
+                      Capacity: <strong className="text-slate-900 dark:text-white">{facility.capacity} citizens</strong> simultaneously
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-2 mb-4">
                     {facility.accessibility_features.map((feat, idx) => (
-                      <span key={idx} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">
+                      <span key={idx} className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-medium">
                         ✓ {feat.replace('_', ' ')}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-1.5 text-slate-400">
-                    <Clock className="w-3.5 h-3.5 text-teal-400" />
+                <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+                    <Clock className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                     <span>{facility.operating_hours}</span>
                   </div>
                   <a
                     href={`https://www.google.com/maps/dir/?api=1&destination=${facility.latitude},${facility.longitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 font-bold flex items-center gap-1.5 transition-colors"
+                    className="btn-streak px-4 py-2 rounded-xl bg-cyan-50 dark:bg-slate-800 text-cyan-800 dark:text-cyan-300 font-bold flex items-center gap-1.5 border border-cyan-200 dark:border-slate-700"
                   >
                     <Navigation className="w-3.5 h-3.5" />
                     <span>Directions ↗</span>
@@ -288,38 +278,38 @@ export const Facilities: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title-facility"
-            className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/75 backdrop-blur-sm"
           >
-            <div className="w-full max-w-xl bg-[#11181c] border border-slate-800 rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-              <h3 id="modal-title-facility" className="text-xl font-bold text-white mb-1 font-display">
+            <div className="w-full max-w-xl bg-white dark:bg-[#11181c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+              <h3 id="modal-title-facility" className="text-xl font-bold text-slate-900 dark:text-white mb-1 font-display">
                 Recommend Clean-Air Sanctuary
               </h3>
-              <p className="text-xs text-slate-400 mb-5">
-                Submit an indoor space with air purification equipment for community verification.
+              <p className="text-xs text-slate-600 dark:text-slate-400 mb-5">
+                Submit an indoor space with air purification equipment for verification.
               </p>
 
               <form onSubmit={handleSubmitFacility} className="space-y-4 text-xs">
                 <div>
-                  <label htmlFor="fac-name" className="block text-slate-300 font-bold mb-1">Facility Name *</label>
+                  <label htmlFor="fac-name" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Facility Name *</label>
                   <input
                     id="fac-name"
                     type="text"
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="e.g. Bandra Senior Citizens Reading Hall"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="fac-type" className="block text-slate-300 font-bold mb-1">Facility Type *</label>
+                    <label htmlFor="fac-type" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Facility Type *</label>
                     <select
                       id="fac-type"
                       value={facilityType}
                       onChange={e => setFacilityType(e.target.value as any)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     >
                       <option value="library">Library</option>
                       <option value="community_hall">Community Hall</option>
@@ -331,12 +321,12 @@ export const Facilities: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="fac-neighbourhood" className="block text-slate-300 font-bold mb-1">Neighbourhood *</label>
+                    <label htmlFor="fac-neighbourhood" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Neighbourhood *</label>
                     <select
                       id="fac-neighbourhood"
                       value={neighbourhood}
                       onChange={e => setNeighbourhood(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     >
                       <option value="Bandra West">Bandra West</option>
                       <option value="Kurla West">Kurla West</option>
@@ -349,66 +339,66 @@ export const Facilities: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="fac-address" className="block text-slate-300 font-bold mb-1">Street Address *</label>
+                  <label htmlFor="fac-address" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Street Address *</label>
                   <input
                     id="fac-address"
                     type="text"
                     value={address}
                     onChange={e => setAddress(e.target.value)}
                     placeholder="Full street address and landmark"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="fac-filtration" className="block text-slate-300 font-bold mb-1">Filtration Equipment Installed *</label>
+                  <label htmlFor="fac-filtration" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Filtration Equipment Installed *</label>
                   <textarea
                     id="fac-filtration"
                     rows={2}
                     value={filtrationDetails}
                     onChange={e => setFiltrationDetails(e.target.value)}
-                    placeholder="e.g. 2x Blueair HealthProtect HEPA units + sealed double-glazed windows"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    placeholder="e.g. 2x Blueair HealthProtect HEPA units"
+                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="fac-capacity" className="block text-slate-300 font-bold mb-1">Seating Capacity</label>
+                    <label htmlFor="fac-capacity" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Seating Capacity</label>
                     <input
                       id="fac-capacity"
                       type="number"
                       value={capacity}
-                      onChange={e => setCapacity(parseInt(e.target.value, 10))}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200"
+                      onChange={e => setCapacity(parseInt(e.target.value, 10) || 10)}
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     />
                   </div>
                   <div>
-                    <label htmlFor="fac-hours" className="block text-slate-300 font-bold mb-1">Operating Hours</label>
+                    <label htmlFor="fac-hours" className="block text-slate-700 dark:text-slate-300 font-bold mb-1">Operating Hours</label>
                     <input
                       id="fac-hours"
                       type="text"
                       value={operatingHours}
                       onChange={e => setOperatingHours(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-slate-200"
+                      className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-slate-100"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => setShowSubmitModal(false)}
-                    className="px-4 py-2 text-slate-400 hover:text-white"
+                    className="px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-6 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold hover:bg-teal-400 transition-colors shadow-md flex items-center gap-1.5"
+                    className="btn-streak px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-500 text-white font-bold shadow-md flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{submitting ? 'Submitting...' : 'Submit for Verification'}</span>

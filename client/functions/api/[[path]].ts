@@ -243,8 +243,8 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
 
       return jsonResponse({
         status: 'ok',
-        service: 'SAANS Cloudflare Pages Edge API',
-        version: '1.0.0',
+        service: 'AURA Cloudflare Pages Edge API',
+        version: '2.0.0',
         supabase_connected: liveDbOk,
         supabase_error: dbError,
         facilities_in_db: facilitiesCount,
@@ -386,7 +386,7 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
             primaryProvider: 'Atmospheric Data Unavailable',
             modelOrStationName: 'Upstream Open-Meteo API unreachable',
             isModelledForecast: true,
-            provenanceNotice: 'Live atmospheric model data is currently unreachable. SAANS strictly refrains from presenting fabricated fallback values as live air quality telemetry.',
+            provenanceNotice: 'Live atmospheric model data is currently unreachable. AURA strictly refrains from presenting fabricated fallback values as live air quality telemetry.',
             license: 'CC BY-NC 4.0'
           },
           indianAqi: {
@@ -449,18 +449,18 @@ export async function onRequest(context: { request: Request; env: Env }): Promis
       const openrouterApiKey = env.OPENROUTER_API_KEY || (env as any).VITE_OPENROUTER_API_KEY || '';
       const openaiApiKey = env.OPENAI_API_KEY || (env as any).VITE_OPENAI_API_KEY || '';
 
-      const systemPrompt = `You are SAANS AI, an intelligent community clean air assistant for India.
+      const systemPrompt = `You are AURA AI (Atmospheric Urban Resilience & Action), an intelligent community clean air assistant for India.
 Your mission is to provide actionable low-emission routines, indoor air quality hacks, and DIY Corsi-Rosenthal purifier blueprints tailored to ANY Indian city or location the user asks about (e.g. Mumbai, Delhi, Pune, Bengaluru, Kolkata, Chennai, Lucknow, etc.).
 
 Location Context:
 - User Location: ${city}${neighbourhood ? ', ' + neighbourhood : ''}
-- Active Indian AQI: ${activeAqi ?? 'Available via SAANS Air Quality Centre'}
+- Active Indian AQI: ${activeAqi ?? 'Available via AURA Air Quality Centre'}
 
 Key Directives:
 1. Ground your advice in the specific meteorological and emission realities of the requested city (e.g., winter thermal inversions & agricultural smoke in Delhi/NCR; coastal sea breeze & traffic corridors in Mumbai; particulate build-up in Pune/Bengaluru).
 2. NEVER say "I only know Mumbai" or refuse another city. Always answer for their specific city and explain how local topography or seasonal smog patterns affect their exposure.
 3. DIY Purifiers: Corsi-Rosenthal boxes are particle reduction tools made with MERV-13 filters and box fans; they are NOT certified medical equipment. Never prescribe medication or give clinical medical diagnosis.
-4. Mention the SAANS community network for borrowing purifiers, downloading open-hardware CADR blueprints, or requesting volunteer assistance.
+4. Mention the AURA community network for borrowing purifiers, using the 3D CADR Simulator, or requesting volunteer assistance.
 5. Language: ${language === 'hi' ? 'Respond fluently in Hindi (हिन्दी)' : language === 'mr' ? 'Respond fluently in Marathi (मराठी)' : 'Respond fluently in English'}.`;
 
       // Strategy A: OpenRouter with resilient multi-model failover
@@ -482,7 +482,7 @@ Key Directives:
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${openrouterApiKey}`,
                 'HTTP-Referer': 'https://saans-dmm.pages.dev',
-                'X-Title': 'SAANS Clean Air Platform'
+                'X-Title': 'AURA Clean Air Resilience Platform'
               },
               body: JSON.stringify({
                 model: candidate,
@@ -560,17 +560,17 @@ Key Directives:
         } else if (q.includes('student') || q.includes('exam') || q.includes('छात्र') || q.includes('पढ़ाई')) {
           dynamicText = `**${city} में विद्यार्थियों और परीक्षा की तैयारी के लिए वायु सुरक्षा उपाय:**\n\n1. **अध्ययन कक्ष का वेंटिलेशन**: दोपहर 12 से 3 बजे के बीच जब धूप से प्रदूषक छंटते हैं, कमरे की खिड़की थोड़ी देर के लिए खोलें।\n2. **स्मॉग के दौरान आउटडोर खेल से बचें**: उच्च AQI वाले दिनों में सुबह की आउटडोर दौड़ या खेल इनडोर गतिविधियों में बदलें।\n3. **N95 मास्क का सही उपयोग**: स्कूल या कोचिंग जाते समय बस या ऑटो में N95 मास्क अवश्य पहनें।\n4. **स्टडी डेस्क पर स्वच्छ हवा**: अध्ययन मेज के पास एक छोटा DIY एयर फिल्टर लगाकर स्वच्छ वायु का घेरा बनाएं जिससे सिरदर्द और सुस्ती न हो।`;
         } else {
-          dynamicText = `**${city} के लिए SAANS स्वच्छ वायु मार्गदर्शन:**\n\n- वर्तमान वायु गुणवत्ता संदर्भ: ${activeAqi ? `AQI ${activeAqi}` : 'सक्रिय निगरानी जारी'}\n- सुबह और देर शाम उच्च प्रदूषण के दौरान बाहरी गतिविधियों को सीमित करें।\n- घर में DIY Corsi-Rosenthal बॉक्स प्यूरीफायर लगाकर PM2.5 को 70-80% तक कम किया जा सकता है।\n- SAANS नेटवर्क के माध्यम से आप जरूरतमंद परिवारों के लिए प्यूरीफायर दान या उधार ले सकते हैं।`;
+          dynamicText = `**${city} के लिए AURA स्वच्छ वायु मार्गदर्शन:**\n\n- वर्तमान वायु गुणवत्ता संदर्भ: ${activeAqi ? `AQI ${activeAqi}` : 'सक्रिय निगरानी जारी'}\n- सुबह और देर शाम उच्च प्रदूषण के दौरान बाहरी गतिविधियों को सीमित करें।\n- घर में DIY Corsi-Rosenthal बॉक्स प्यूरीफायर लगाकर PM2.5 को 70-80% तक कम किया जा सकता है।\n- AURA नेटवर्क के माध्यम से आप जरूरतमंद परिवारों के लिए प्यूरीफायर दान या उधार ले सकते हैं।`;
         }
       } else if (language === 'mr') {
         if (q.includes('family') || q.includes('कुटुंब') || q.includes('घर')) {
           dynamicText = `**${city} मधील कुटुंबांसाठी स्वच्छ हवेची दैनंदिन दिनचर्या:**\n\n1. **सकाळच्या खिडक्या बंद ठेवा**: सकाळी ५ ते ९:३० या वेळेत हवेत धुरके सर्वाधिक असते, खिडक्या घट्ट बंद ठेवा.\n2. **ओला बोळा वापरा**: झाडू मारण्याऐवजी ओल्या फडक्याने फरशी पुसा जेणेकरून धूळ हवेत उडणार नाही.\n3. **घरातील धूर टाळा**: अगरबत्ती व धूपचा धूर टाळा, स्वयंपाक करताना एक्झॉस्ट फॅन चालू ठेवा.\n4. **Corsi-Rosenthal DIY प्युरिफायर**: बैठकीच्या खोलीत किंवा मुलांच्या खोलीत बॉक्स फॅन प्युरिफायर सुरू ठेवा.`;
         } else {
-          dynamicText = `**${city} साठी SAANS वायु गुणवत्ता सल्ला:**\n\n- बाहेर पडताना N95 मास्क वापरा आणि धुरके जास्त असल्यास सकाळी बाहेर फिरणे टाळा.\n- Corsi-Rosenthal बॉक्स प्युरिफायर वापरून घरातील हवा स्वच्छ ठेवा (खर्च फक्त ₹२,५०० - ₹३,०००).\n- SAANS च्या माध्यमातून तुम्ही उपकरणे उसनवारीने घेऊ शकता किंवा स्वयंसेवक मदत मागू शकता.`;
+          dynamicText = `**${city} साठी AURA वायु गुणवत्ता सल्ला:**\n\n- बाहेर पडताना N95 मास्क वापरा आणि धुरके जास्त असल्यास सकाळी बाहेर फिरणे टाळा.\n- Corsi-Rosenthal बॉक्स प्युरिफायर वापरून घरातील हवा स्वच्छ ठेवा (खर्च फक्त ₹२,५०० - ₹३,०००).\n- AURA च्या माध्यमातून तुम्ही उपकरणे उसनवारीने घेऊ शकता किंवा स्वयंसेवक मदत मागू शकता.`;
         }
       } else {
         if (q.includes('family') || q.includes('child') || q.includes('kid') || q.includes('elderly') || q.includes('household') || q.includes('routine')) {
-          dynamicText = `**Actionable Clean Air Routine for Families in ${city}:**\n\n1. **Morning Thermal Sealing (5:00 AM – 9:30 AM)**: Cold air traps traffic exhaust near ground level. Keep street-facing windows firmly sealed and activate indoor filtration.\n2. **Wet Mopping Protocol**: Replace dry sweeping (which re-suspends settled PM10/PM2.5 into breathing zones) with microfiber wet mopping twice daily.\n3. **Dedicated Clean-Air Sleeping Zone**: If you only have one purifier or DIY Corsi-Rosenthal box, place it in the sleeping quarters of elderly relatives or children where they spend 8+ continuous hours.\n4. **Kitchen Isolation**: Always run exhaust fans on high with the kitchen door closed when frying, tempering spices (tadka), or using gas burners.\n\n*Community Note: Need an extra purifier for high smog weeks? Check the SAANS Equipment Library for community loans.*`;
+          dynamicText = `**Actionable Clean Air Routine for Families in ${city}:**\n\n1. **Morning Thermal Sealing (5:00 AM – 9:30 AM)**: Cold air traps traffic exhaust near ground level. Keep street-facing windows firmly sealed and activate indoor filtration.\n2. **Wet Mopping Protocol**: Replace dry sweeping (which re-suspends settled PM10/PM2.5 into breathing zones) with microfiber wet mopping twice daily.\n3. **Dedicated Clean-Air Sleeping Zone**: If you only have one purifier or DIY Corsi-Rosenthal box, place it in the sleeping quarters of elderly relatives or children where they spend 8+ continuous hours.\n4. **Kitchen Isolation**: Always run exhaust fans on high with the kitchen door closed when frying, tempering spices (tadka), or using gas burners.\n\n*Community Note: Need an extra purifier for high smog weeks? Check the AURA Equipment Library for community loans.*`;
         } else if (q.includes('student') || q.includes('exam') || q.includes('study') || q.includes('school') || q.includes('college')) {
           dynamicText = `**Clean Air & Cognitive Protection Protocol for Students in ${city}:**\n\n1. **Study Zone Micro-Climate**: High CO2 and PM2.5 cause drowsiness and headaches. Position a low-noise Corsi-Rosenthal box or HEPA filter 3-4 feet from your desk to create a clean-air breathing envelope.\n2. **Commute Timing**: Morning school and coaching commutes between 7:00 AM and 8:30 AM represent peak exposure hours. Always wear a well-fitted N95/FFP2 respirator with headbands rather than loose cloth masks.\n3. **Midday Aeration**: Open windows briefly between 12:30 PM and 3:30 PM when surface solar heating breaks the boundary layer inversion and disperses pollutants.\n4. **Hydration & Vocal Care**: Fine particulates inflame airway linings; keep a warm water bottle at your study station to prevent throat irritation during prolonged reading.`;
         } else if (q.includes('delhi') || q.includes('ncr')) {
@@ -578,13 +578,13 @@ Key Directives:
         } else if (q.includes('corsi') || q.includes('diy') || q.includes('box') || q.includes('purifier') || q.includes('cadr')) {
           dynamicText = `**Engineering Guide: Corsi-Rosenthal DIY Box Purifier for ${city}:**\n\n- **Core Components**:\n  1. One 20-inch (or 16-inch) box fan (e.g., Orient, Crompton, or Havells high-flow model).\n  2. Four 20"×20"×2" (or 20"×20"×1") **MERV-13** rated pleated HVAC furnace filters.\n  3. Heavy-duty cardboard base piece (20"×20") and wide duct tape.\n  4. Cardboard circular shroud on the fan face covering the outer 10–15% of blade radius to stop vortex bypass.\n- **Performance**: Delivers ~400–500 CFM CADR (approx 680–850 m³/h), outperforming ₹15,000+ commercial single-room purifiers at roughly ₹2,800 total material cost.\n- **Safety**: Ensure the box fan motor has an enclosed housing and thermal overload fuse. Run at medium speed for optimal acoustic comfort (<48 dB) and high single-pass capture.`;
         } else {
-          dynamicText = `**SAANS Community Clean Air Guidance for ${city}:**\n\n1. **Indoor PM2.5 Reduction**: Keep windows sealed during morning smog spikes (5:00 AM – 10:00 AM). Use damp mopping instead of dry brooming to prevent re-suspension of toxic dust.\n2. **DIY Particle Filtration**: A Corsi-Rosenthal box constructed with 4 MERV-13 filters and an Indian box fan removes 70–85% of indoor particulates within 30 minutes.\n3. **Safe Commuting**: Use certified N95 masks when navigating heavy traffic arteries or construction corridors.\n4. **Community Access**: Visit the SAANS Equipment Library to loan HEPA purifiers or request volunteer setup assistance in your neighbourhood.`;
+          dynamicText = `**AURA Community Clean Air Guidance for ${city}:**\n\n1. **Indoor PM2.5 Reduction**: Keep windows sealed during morning smog spikes (5:00 AM – 10:00 AM). Use damp mopping instead of dry brooming to prevent re-suspension of toxic dust.\n2. **DIY Particle Filtration**: A Corsi-Rosenthal box constructed with 4 MERV-13 filters and an Indian box fan removes 70–85% of indoor particulates within 30 minutes.\n3. **Safe Commuting**: Use certified N95 masks when navigating heavy traffic arteries or construction corridors.\n4. **Community Access**: Visit the AURA Equipment Library to loan HEPA purifiers or use our 3D Room CADR Simulator.`;
         }
       }
 
       return jsonResponse({
         content: dynamicText,
-        modelUsed: 'saans-contextual-engine',
+        modelUsed: 'aura-contextual-engine',
         isFallback: true,
         language
       });

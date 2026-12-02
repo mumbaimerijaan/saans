@@ -50,7 +50,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'SAANS API Server', version: '1.0.0' });
+  res.json({ status: 'ok', service: 'AURA API Server', version: '2.0.0' });
 });
 
 // API Routes

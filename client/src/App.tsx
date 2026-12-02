@@ -25,8 +25,8 @@ const Register = React.lazy(() => import('./pages/Register').then(m => ({ defaul
 
 const RouteLoading: React.FC = () => (
   <div className="min-h-[50vh] flex flex-col items-center justify-center space-y-3" role="status" aria-label="Loading page">
-    <div className="w-8 h-8 rounded-full border-2 border-teal-500 border-t-transparent animate-spin" />
-    <span className="text-xs font-medium text-slate-400">Loading SAANS view...</span>
+    <div className="w-8 h-8 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" />
+    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Loading AURA view...</span>
   </div>
 );
 
@@ -46,10 +46,10 @@ export const App: React.FC = () => {
         <AuthProvider>
           <NotificationProvider>
             <Router>
-              <div className="flex flex-col min-h-screen bg-[#080c0e] text-slate-100 selection:bg-teal-500 selection:text-white">
+              <div className="flex flex-col min-h-screen aura-mesh-bg text-slate-900 dark:text-slate-100 selection:bg-cyan-400/30 selection:text-slate-950">
                 <a
                   href="#main-content"
-                  className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-teal-500 focus:text-slate-950 focus:font-bold focus:rounded-lg focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-white"
+                  className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-cyan-600 focus:text-white focus:font-bold focus:rounded-lg focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-white"
                 >
                   Skip to main content
                 </a>

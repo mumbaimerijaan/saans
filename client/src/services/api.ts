@@ -21,7 +21,7 @@ const rawBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 const API_BASE = rawBase ? (rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`) : '/api';
 
 function getAuthHeaders(): HeadersInit {
-  const token = localStorage.getItem('saans_token');
+  const token = localStorage.getItem('aura_token') || localStorage.getItem('saans_token');
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
   };

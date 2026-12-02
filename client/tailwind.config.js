@@ -8,6 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        aura: {
+          canvas: '#f8fbff',
+          surface: '#ffffff',
+          subtle: '#f1f6fd',
+          border: '#dce7f5',
+          ink: '#0f172a',
+          muted: '#475569',
+          cyan: '#06b6d4',
+          mint: '#10b981',
+          violet: '#7c3aed',
+          coral: '#f43f5e',
+          amber: '#f59e0b',
+        },
         saans: {
           dark: '#080c0e',
           surface: '#11181c',
@@ -23,8 +36,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Outfit', 'Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
